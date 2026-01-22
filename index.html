@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexetHUB</title>
+<style>
+:root {
+    --bg: #020617;
+    --card: rgba(255,255,255,0.05);
+    --text: #e5e7eb;
+    --main: #6366f1;
+    --second: #22d3ee;
+}
+.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #020617;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    transition: 0.4s;
+}
+
+.top-buttons {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+}
+
+.btn {
+    padding: 10px 16px;
+    background: var(--main);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn:hover { transform: scale(1.1); }
+
+header { padding: 90px 20px; }
+.logo { width: 120px; margin-bottom: 20px; }
+header h1 {
+    font-size: 48px;
+    margin: 0;
+    background: linear-gradient(90deg, var(--main), var(--second));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+section { padding: 60px 20px; }
+.card { max-width: 900px; margin: auto; background: var(--card); border-radius: 20px; padding: 40px; backdrop-filter: blur(10px); margin-bottom: 50px; }
+
+h2 { font-size: 32px; }
+p { font-size: 18px; line-height: 1.8; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px; }
+.buttons a { padding: 16px 32px; border-radius: 14px; font-size: 18px; text-decoration: none; color: white; background: linear-gradient(135deg, var(--main), var(--second)); transition: 0.4s; }
+.buttons a:hover { transform: translateY(-6px) scale(1.05); }
+
+nav a { margin: 0 15px; color: var(--text); text-decoration: none; font-weight: bold; transition: 0.3s; }
+nav a:hover { color: var(--second); }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: 1s; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+footer { padding: 30px; opacity: 0.6; }
+</style>
+</head>
+
+<body>
+
+<div class="top-buttons">
+    <div class="btn" onclick="toggleLang()">EN</div>
+    <div class="btn" onclick="toggleTheme()">🌙</div>
+</div>
+
+<header class="reveal">
+    <svg class="logo" viewBox="0 0 100 100">
+        <defs>
+            <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="45" fill="url(#g)" />
+        <text x="50%" y="57%" text-anchor="middle" fill="white" font-size="28" font-weight="bold">NH</text>
+    </svg>
+
+    <h1>NexetHUB</h1>
+    <p id="subtitle">مركز البرمجة والخدمات الرقمية</p>
+
+    <!-- Navigation Scroll Links -->
+    <nav class="reveal">
+        <a href="#about">من نحن</a>
+        <a href="#services">الخدمات</a>
+        <a href="#projects">الأعمال</a>
+    </nav>
+</header>
+
+<!-- قسم من نحن -->
+<section id="about">
+    <div class="card reveal">
+        <h2 id="aboutTitle">من نحن</h2>
+        <p id="aboutText">
+            NexetHUB شركة تقنية متخصصة في البرمجة والخدمات الرقمية،
+            نقدم حلول مبتكرة ودعم فني احترافي لمشاريع الأفراد والشركات.
+        </p>
+    </div>
+</section>
+
+<!-- قسم الخدمات -->
+<section id="services">
+    <div class="card reveal">
+        <h2 id="servicesTitle">الخدمات</h2>
+        <div class="buttons">
+            <a href="https://t.me/NexetHUB69bot" target="_blank">شراء بروموت برمجة</a>
+            <a href="https://t.me/nexethub" target="_blank">قناة تيليجرام</a>
+            <a href="https://www.instagram.com/nexethub/" target="_blank">دعم فني</a>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الأعمال / المشاريع -->
+<section id="projects">
+    <div class="card reveal">
+        <h2 id="projectsTitle">الأعمال</h2>
+        <div class="buttons">
+            <a href="https://tadjootadjoo45-bot.github.io/Shadow-Sync/" target="_blank">أول مشروع</a>
+        </div>
+    </div>
+</section>
+
+<footer class="reveal">© 2026 NexetHUB</footer>
+
+<script>
+let lang="ar";
+function toggleLang(){
+    if(lang==="ar"){
+        document.body.style.direction="ltr";
+        subtitle.innerText="Programming & Digital Services Hub";
+        aboutTitle.innerText="About Us";
+        aboutText.innerText="NexetHUB is a technology company specialized in programming and digital services, providing innovative solutions and technical support.";
+        servicesTitle.innerText="Services";
+        projectsTitle.innerText="Projects";
+        lang="en";
+        document.querySelectorAll(".btn")[0].innerText="AR";
+    } else{
+        document.body.style.direction="rtl";
+        subtitle.innerText="مركز البرمجة والخدمات الرقمية";
+        aboutTitle.innerText="من نحن";
+        aboutText.innerText="NexetHUB شركة تقنية متخصصة في البرمجة والخدمات الرقمية، نقدم حلول مبتكرة ودعم فني احترافي.";
+        servicesTitle.innerText="الخدمات";
+        projectsTitle.innerText="الأعمال";
+        lang="ar";
+        document.querySelectorAll(".btn")[0].innerText="EN";
+    }
+}
+function toggleTheme(){ document.body.classList.toggle("light"); }
+
+/* Scroll Reveal عند التمرير */
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".reveal").forEach(el=>{
+        const top=el.getBoundingClientRect().top;
+        if(top<window.innerHeight-100){ el.classList.add("show"); }
+    });
+});
+</script>
+
+</body>
+</html>
